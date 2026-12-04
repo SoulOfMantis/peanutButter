@@ -1,5 +1,6 @@
 class JamSubmission < ApplicationRecord
   has_one_attached :game_build
+  has_many :submission_reviews, dependent: :destroy
   belongs_to :jam_command
   has_many :members, class_name: "User", through: :jam_command
   has_one :joined_jam, class_name: "Gamejam", through: :jam_command
@@ -28,8 +29,22 @@ class JamSubmission < ApplicationRecord
     !Current.nil? and !Current.session.nil? and (authored_by? Current.session.user.id)
   end
 
+  def reviewed_by? (user_id)
+    submission_reviews.exists?(user_id: user_id)
+  end
+
+  def reviewed_by_current_user?
+    !Current.nil? and !Current.session.nil? and (reviewed_by? Current.session.user.id)
+  end
+
   def editable?
     accessible? and authored_by_current_user? and !joined_jam.finished?  
+  end
+
+  def rating
+    return -1 if submission_reviews.size < 2
+
+    submission_reviews.select(:rating).sum {|r| r.rating}.to_f / submission_reviews.size
   end
 
 end

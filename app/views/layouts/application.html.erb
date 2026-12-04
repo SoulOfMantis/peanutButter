@@ -51,7 +51,7 @@
         outline-color: black;
         display: inline-block;
         word-break: break-all;
-        width:250px;
+        width: 250px;
       }
       div.status {
         background-color: white;
@@ -105,6 +105,60 @@
       .yellow_headline a:hover {
         background-color: yellow; 
       }
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* Remove default styling for legend */
+legend {
+  padding: 0;
+}
+
+/* Hide text visually but not from screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rating {
+  display: flex;
+}
+
+/* Mute all stars by default */
+.rating label {
+  color: black;
+}
+
+/* Highlight the selected/focused/hovered star and all previous ones */
+.rating input:is(:checked, :focus) + label,
+.rating label:has(~ input:is(:checked, :focus)),
+.rating label:hover,
+.rating label:has(~ input + label:hover) {
+  color: tomato;
+}
+
+/* Outline visible focused inputs */
+.rating input:focus-visible + label {
+  outline: .2em solid;
+  outline-offset: 2px;
+}
+.submission_review__stars {
+  width: 1rem;
+}
+.submission_review {
+  padding: 1rem;
+  margin: 1rem;  
+  border: double black thick;
+}
 
     </style>
     <nav>        

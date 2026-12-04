@@ -1,0 +1,24 @@
+
+<br>
+<div class="info_block">
+<%= form_with scope: review, url: gamejam_submission_reviews_path(params[:gamejam_id], params[:submission_id]) do |form| %>
+  <fieldset>
+    <legend>Rating</legend>
+    <div class="rating">
+      <% 1.upto(10).each do |i| %>
+        <%= form.radio_button :rating, i, required: true, class: "sr-only" %>
+        <%= form.label :rating, value: i do %>
+          <span aria-hidden="true">★</span>
+          <span class="sr-only"><%= pluralize(i, "star") %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </fieldset> 
+
+  <div>
+    <%= form.text_area :body, placeholder: "Leave a comment\nif you'd like" %>
+  </div>
+
+    <%= form.submit "Submit", class: "button" %>
+<% end %>
+</div>

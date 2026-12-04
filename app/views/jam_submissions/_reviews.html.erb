@@ -1,0 +1,25 @@
+<div class="info_block">
+  <h3 class="yellow_headline"> Rating <h3>
+  <% if submission.rating != -1 %>
+    <div role="img" aria-label="<%= submission.rating.round %> out of 10 stars">
+      <% 10.times do |i| %>
+        <%= tag.span "★", style: "color:#{i < submission.rating.round ? "tomato" : "black"}", aria: { hidden: true } %>
+      <% end %>
+      <div><%= submission.rating %> out of 10</div>
+    </div>
+  <% else %>
+   <div> Not enough reviews! </div>
+  <% end %>
+  <% if (authenticated? and !submission.authored_by_current_user? and !submission.reviewed_by_current_user?) %>
+  <div class="yellow_headline"><%= link_to "Leave a review", new_gamejam_submission_review_path(submission.joined_jam, submission) %></div>
+  <% end %>
+  </div>
+<aside>
+<div class="info_block" style="width: 320px">
+   <h3><%= pluralize submission.submission_reviews.size, "review" %><h3> 
+  <div>
+    <%= render reviews %>
+  </div>
+</div>
+</aside>
+

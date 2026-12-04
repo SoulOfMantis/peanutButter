@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_022551) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_105424) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -96,6 +96,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_022551) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "submission_reviews", force: :cascade do |t|
+    t.bigint "jam_submission_id"
+    t.bigint "user_id"
+    t.integer "rating"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "body"
+    t.index ["jam_submission_id"], name: "index_submission_reviews_on_jam_submission_id"
+    t.index ["user_id"], name: "index_submission_reviews_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|

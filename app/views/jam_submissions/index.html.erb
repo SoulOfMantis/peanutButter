@@ -13,7 +13,7 @@
       <h3 class="yellow_headline"><%= link_to jam_submission.name, gamejam_submission_path(jam_submission.joined_jam, jam_submission) %></h3>
       <div>Author: <%= link_to jam_submission.jam_command.name, gamejam_command_path(jam_submission.joined_jam, jam_submission.jam_command) %></div>
       <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><%=jam_submission.description.nil? ? "---" : jam_submission.description%></div>
-       <div class="status">Status: <% jam_submission.status %></div>        
+       <div class="status">Status: <%= jam_submission.status %></div>        
     </div>
   <% end %>
 

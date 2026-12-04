@@ -21,6 +21,8 @@ class JamSubmissionsController < ApplicationController
     unless @jam_submission.accessible?
       redirect_to gamejam_submissions_path, status: :forbidden and return
     end
+
+    @reviews = @jam_submission.submission_reviews
   end
 
   def edit

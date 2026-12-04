@@ -35,6 +35,7 @@ class User < ApplicationRecord
   has_and_belongs_to_many :jam_commands
   has_many :joined_jams, through: :jam_commands
   has_many :jam_submissions, through: :jam_commands, inverse_of: "member"
+  has_many :submission_reviews, dependent: :destroy
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
