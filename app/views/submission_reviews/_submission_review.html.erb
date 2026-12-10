@@ -1,4 +1,4 @@
-<%= tag.div id: dom_id(submission_review), class: "submission_review" do %>
+<%= tag.li id: dom_id(submission_review), class: "submission_review" do %>
   <div class="yellow_headline"><%= link_to submission_review.user.nickname, [submission_review.user] %></div>
   <div role="img" aria-label="<%= submission_review.rating %> out of 10 stars">
     <% 10.times do |i| %>

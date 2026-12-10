@@ -1,0 +1,26 @@
+<br>
+<div class="info_block">
+<%= form_with model: post, url: (new ? gamejam_jam_command_posts_path(params[:gamejam_id], params[:jam_command_id]) : [post.joined_jam, post.jam_command, post]) do |form| %>
+    <% if form.object.errors.any? %>
+    <p class="error"><%= form.object.errors.full_messages.first %></p>
+    <% end %>
+
+  <div>
+    <%= form.text_field :title, required: true, placeholder: "Enter title of the post" %>
+  </div>
+  <div>
+    <%= form.text_area :summary, required: true, placeholder: "Enter first paragraph of the post, outlining what it's going to be about", cols: 25, rows: 4 %>
+  </div>
+  <div>
+    <%= form.text_area :body, required: true, placeholder: "Enter rest of the post", cols: 25, style: "resize: vertical" %>
+  </div>
+
+  <div>
+    <%= form.select :status, [["Draft", "Draft"], ["Publish","Public"]], selected: post.status %>
+  </div>
+
+  <div>
+    <%= form.submit "Submit", class: "button" %>
+  </div>
+<% end %>
+</div>

@@ -1,6 +1,6 @@
 <br>
 <div class="info_block">
-<%= form_with model: jam_submission, url: gamejam_submission_path(jam_submission.joined_jam, jam_submission) do |form| %>
+<%= form_with model: jam_submission, url: [jam_submission.joined_jam, jam_submission] do |form| %>
     <% if form.object.errors.any? %>
     <p class="error"><%= form.object.errors.full_messages.first %></p>
     <% end %>

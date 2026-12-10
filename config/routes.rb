@@ -19,10 +19,13 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
   resources :gamejams do
-    resources :commands, controller: "jam_commands"
-    resources :submissions, controller: "jam_submissions", except: [:new, :create] do
-      resources :reviews, controller: "submission_reviews", only: [:new, :create]
+    resources :jam_commands do
+      resources :posts
     end
+    resources :jam_submissions, except: [:new, :create] do
+      resources :submission_reviews, only: [:new, :create]
+    end
+    resources :posts, only: :index
   end
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

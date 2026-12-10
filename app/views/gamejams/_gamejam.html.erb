@@ -1,5 +1,5 @@
 <div class="info_block"> 
-  <h3 class="yellow_headline"><%= link_to gamejam.name, gamejam_path(gamejam) %></h3>
+  <h3 class="yellow_headline"><%= link_to gamejam.name, [gamejam] %></h3>
   <p>
     <div>Author: <%= link_to gamejam.author.nickname, user_path(gamejam.author) %></div>
     <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><%=gamejam.description.empty? ? "---" : gamejam.description%></div>

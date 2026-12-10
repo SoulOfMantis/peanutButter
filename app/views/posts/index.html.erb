@@ -1,0 +1,22 @@
+<% authenticated? %>
+<% if !@author.nil? %>
+  <h1 class="yellow_headline"><%= link_to "Posts", gamejam_jam_command_posts_path(@author) %></h1>
+  <h1 class="yellow_headline"><%= link_to "To #{@author.name}", [@author.joined_jam, @author] %></h1>
+<% elsif !@gamejam.nil? %>
+  <h1 class="yellow_headline"><%= link_to "Posts", gamejam_posts_path(@gamejam) %></h1>
+  <h1 class="yellow_headline"><%= link_to "To #{@gamejam.name}", [@gamejam] %></h1>  
+<% end %>
+
+<br>
+  <% if authenticated? and !@author.nil? and (Current.user.member_of_jam_command? @author.id) %>
+    <div><%= button_to "Create new post", new_gamejam_jam_command_post_path(params[:gamejam_id], @author), class: "button", method: :get  %></div>
+  <% end %>
+  <% @posts.select{|p| p.accessible?}.each do |post| %>
+    <div class="info_block" style="break-inside: avoid"> 
+      <small>Written <%= post.created_at.to_fs(:long_ordinal) %></small>
+      <h3 class="yellow_headline"><%= link_to post.title, [post.joined_jam, post.jam_command, post] %></h3> 
+      <div> by <%= link_to post.jam_command.name, [post.joined_jam, post.jam_command] %> </div>
+      <div><%= post.summary %></div>
+    </div>
+  <% end %>
+

@@ -9,7 +9,7 @@ class JamCommandsController < ApplicationController
     if !author.nil?
       @jam_commands = author.jam_commands
     elsif !@gamejam.nil?
-      redirect_to gamejam_path(@gamejam), status: :forbidden and return unless @gamejam.accessible?      
+      redirect_to [@gamejam], status: :forbidden and return unless @gamejam.accessible?      
       @jam_commands = @gamejam.jam_commands
     else
       render_404
@@ -18,7 +18,7 @@ class JamCommandsController < ApplicationController
 
   def show
     unless @jam_command.accessible?
-      redirect_to gamejam_commands_path(@jam_command.joined_jam), status: :forbidden and return
+      redirect_to gamejam_jam_commands_path(@jam_command.joined_jam), status: :forbidden and return
     end
   end
 
@@ -34,12 +34,12 @@ class JamCommandsController < ApplicationController
     @jam_command = JamCommand.new(jam_command_params)
     @jam_command.members << Current.session.user
     @jam_command.joined_jam = Gamejam.find params[:gamejam_id]
-    unless @jam_command.accessible? and !(@jam_command.joined_jam.authored_by_current_user?)
-      redirect_to gamejam_commands_path(@jam_command.joined_jam), status: :forbidden and return
+    unless @jam_command.joined_jam.accessible? and !@jam_command.joined_jam.was_started?
+      redirect_to gamejam_jam_commands_path(@jam_command.joined_jam), status: :forbidden and return
     end    
 
     if @jam_command.save
-      redirect_to gamejam_command_path(@jam_command.joined_jam, @jam_command)
+      redirect_to [@jam_command.joined_jam, @jam_command]
       @jam_command.create_jam_submission({ name: "#{@jam_command.name}'s submission"})
     else
       render :new, status: :unprocessable_entity
@@ -48,17 +48,17 @@ class JamCommandsController < ApplicationController
 
   def edit
     unless @jam_command.accessible? and @jam_command.authored_by_current_user?
-      render :show, status: :forbidden and return
+      redirect_to action: :show, status: :forbidden and return
     end
   end
 
   def update
     unless @jam_command.accessible? and @jam_command.authored_by_current_user?
-      render :show, status: :forbidden and return
+      redirect_to action: :show, status: :forbidden and return
     end
 
     if @jam_command.update(jam_command_params)
-      redirect_to gamejam_command_path(@jam_command.joined_jam, @jam_command)
+      redirect_to [@jam_command.joined_jam, @jam_command]
     else
       render :edit, status: :unprocessable_entity
     end
@@ -66,11 +66,11 @@ class JamCommandsController < ApplicationController
 
   def destroy
     unless @jam_command.accessible? and @jam_command.authored_by_current_user?
-      render :show, status: :forbidden and return
+      redirect_to action: :show, status: :forbidden and return
     end
 
     @jam_command.destroy
-    redirect_to gamejam_commands_path(params[:gamejam_id])
+    redirect_to gamejam_jam_commands_path(params[:gamejam_id])
   end
 
   private

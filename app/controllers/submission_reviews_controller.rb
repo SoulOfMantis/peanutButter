@@ -7,12 +7,12 @@ class SubmissionReviewsController < ApplicationController
 
  def create
     unless @submission.accessible? and !@submission.authored_by_current_user? and !@submission.reviewed_by_current_user?
-      redirect_to gamejam_submissions_path, status: :forbidden and return
+      redirect_to [@submission.joined_jam, @submission], status: :forbidden and return
     end
 
     @review = @submission.submission_reviews.new review_params
     if @review.save
-      redirect_to gamejam_submission_path(@submission.joined_jam, @submission), notice: "Review was created successfully."
+      redirect_to [@submission.joined_jam, @submission], notice: "Review was created successfully."
     else
       render :new, status: :unprocessable_content
     end

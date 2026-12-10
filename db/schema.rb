@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_105424) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_232105) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -87,6 +87,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_105424) do
     t.string "status", default: "Draft"
     t.bigint "jam_command_id", null: false
     t.index ["jam_command_id"], name: "index_jam_submissions_on_jam_command_id"
+  end
+
+  create_table "posts", force: :cascade do |t|
+    t.bigint "jam_command_id"
+    t.string "title", null: false
+    t.text "summary", null: false
+    t.text "body", null: false
+    t.string "status", default: "Draft"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["jam_command_id"], name: "index_posts_on_jam_command_id"
   end
 
   create_table "sessions", force: :cascade do |t|

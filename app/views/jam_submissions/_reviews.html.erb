@@ -1,25 +1,25 @@
-<div class="info_block">
-  <h3 class="yellow_headline"> Rating <h3>
-  <% if submission.rating != -1 %>
-    <div role="img" aria-label="<%= submission.rating.round %> out of 10 stars">
-      <% 10.times do |i| %>
-        <%= tag.span "★", style: "color:#{i < submission.rating.round ? "tomato" : "black"}", aria: { hidden: true } %>
-      <% end %>
-      <div><%= submission.rating %> out of 10</div>
-    </div>
-  <% else %>
-   <div> Not enough reviews! </div>
-  <% end %>
-  <% if (authenticated? and !submission.authored_by_current_user? and !submission.reviewed_by_current_user?) %>
-  <div class="yellow_headline"><%= link_to "Leave a review", new_gamejam_submission_review_path(submission.joined_jam, submission) %></div>
-  <% end %>
+<% if submission.rating != -1 %>
+  <div class="info_block">
+    <h3 class="yellow_headline"> Rating </h3>
+      <div role="img" aria-label="<%= submission.rating.round %> out of 10 stars">
+        <% 10.times do |i| %>
+          <%= tag.span "★", style: "color:#{i < submission.rating.round ? "tomato" : "black"}", aria: { hidden: true } %>
+        <% end %>
+        <div><%= submission.rating %> out of 10</div>
+      </div>
   </div>
+<% end %> 
+<% if (authenticated? and !submission.authored_by_current_user? and !submission.reviewed_by_current_user?) %>
+  <div class="info_block">
+    <div class="yellow_headline"><%= link_to "Leave a review", new_gamejam_jam_submission_review_path(submission.joined_jam, submission) %></div>
+  </div>
+<% end %>
 <aside>
-<div class="info_block" style="width: 320px">
-   <h3><%= pluralize submission.submission_reviews.size, "review" %><h3> 
-  <div>
+<div class="info_block" style="width: 600px">
+  <h3><%= pluralize submission.submission_reviews.size, "review" %></h3> 
+  <ul style="list-style-type:none; display:flex; flex-flow: row wrap; margin: 0; padding: 0; align-items: flex-start">
     <%= render reviews %>
-  </div>
+  </ul>
 </div>
 </aside>
 

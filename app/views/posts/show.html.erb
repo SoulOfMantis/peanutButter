@@ -1,0 +1,23 @@
+<style>
+.container {
+  display: flex;
+  align-items: stretch;
+}
+</style>
+  <h1 class="yellow_headline"><%= link_to "To other posts by #{@post.jam_command.name}", gamejam_jam_command_posts_path(@post.joined_jam, @post.jam_command) %></h1>
+  <h1 class="yellow_headline"><%= link_to "To all posts for #{@post.joined_jam.name}", gamejam_posts_path(@post.joined_jam) %></h1>
+<br>
+<div class="info_block"> 
+    <small>Written <%= @post.created_at.to_fs(:long_ordinal) %></small>
+    <h2 class="yellow_headline"><%= link_to @post.title, [@post.joined_jam, @post.jam_command, @post] %> </h2>
+    <div> By <%= link_to @post.jam_command.name, [@post.joined_jam, @post.jam_command] %> </div>
+    <p><%= @post.summary %></p>
+    <p style="white-space: pre"><%= @post.body %></p>
+    <% if @post.authored_by_current_user? %>  
+      <div class="yellow_headline"><%= link_to "Edit", edit_gamejam_jam_command_post_path(@post.joined_jam, @post.jam_command, @post), method: :patch %></div>
+      <div class="yellow_headline"><%= link_to "Delete", [@post.joined_jam, @post.jam_command, @post], data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %></div>
+    <% end %>
+    
+  </div>
+
+

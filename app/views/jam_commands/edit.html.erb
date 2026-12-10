@@ -1,6 +1,6 @@
 <h1 class="yellow_headline">Edit jam command</h1>
 
-<%= render "form", jam_command: @jam_command %>
+<%= render "form", jam_command: @jam_command, new: false %>
 
-<%= button_to "Cancel", gamejam_command_path(@jam_command.joined_jam, @jam_command), method: :get, class: "button" %>
+<%= button_to "Cancel", [@jam_command.joined_jam, @jam_command], method: :get, class: "button" %>
 

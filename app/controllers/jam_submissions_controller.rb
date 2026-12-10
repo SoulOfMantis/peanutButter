@@ -10,7 +10,7 @@ class JamSubmissionsController < ApplicationController
       command_ids = author.jam_command_ids
       @jam_submissions = JamSubmission.where(jam_command_id: command_ids)
     elsif !@gamejam.nil?
-      redirect_to gamejam_path(@gamejam), status: :forbidden and return unless (@gamejam.theme_available?)     
+      redirect_to [@gamejam], status: :forbidden and return unless (@gamejam.theme_available?)     
       @jam_submissions = @gamejam.jam_submissions    
     else
       render_404
@@ -19,7 +19,7 @@ class JamSubmissionsController < ApplicationController
 
   def show
     unless @jam_submission.accessible?
-      redirect_to gamejam_submissions_path, status: :forbidden and return
+      redirect_to gamejam_jam_submissions_path(@jam_submission.joined_jam), status: :forbidden and return
     end
 
     @reviews = @jam_submission.submission_reviews
@@ -27,17 +27,17 @@ class JamSubmissionsController < ApplicationController
 
   def edit
     unless @jam_submission.editable?
-      redirect_to @jam_submission, status: :forbidden
+      redirect_to action: :show, status: :forbidden and return
     end
   end
 
   def update
     unless @jam_submission.editable?
-      render :show, status: :forbidden and return
+      redirect_to action: :show, status: :forbidden and return
     end
 
     if @jam_submission.update(jam_submission_params)
-      redirect_to gamejam_submission_path(@jam_submission.joined_jam, @jam_submission)
+      redirect_to action: :show
     else
       render :edit, status: :unprocessable_entity
     end
@@ -45,11 +45,11 @@ class JamSubmissionsController < ApplicationController
 
   def destroy
     unless @jam_submission.accessible? and @jam_submission.authored_by_current_user?
-      render :show, status: :forbidden and return
+      redirect_to action: :show, status: :forbidden and return
     end
 
     @jam_submission.destroy
-    redirect_to gamejam_submissions_path(params[:gamejam_id])
+    redirect_to gamejam_jam_submissions_path(params[:gamejam_id])
   end
 
   private
