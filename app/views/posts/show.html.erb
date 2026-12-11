@@ -13,7 +13,7 @@
     <div> By <%= link_to @post.jam_command.name, [@post.joined_jam, @post.jam_command] %> </div>
     <p><%= @post.summary %></p>
     <p style="white-space: pre"><%= @post.body %></p>
-    <% if @post.authored_by_current_user? %>  
+    <% if Current.user.is_admin? or @post.authored_by_current_user? %>  
       <div class="yellow_headline"><%= link_to "Edit", edit_gamejam_jam_command_post_path(@post.joined_jam, @post.jam_command, @post), method: :patch %></div>
       <div class="yellow_headline"><%= link_to "Delete", [@post.joined_jam, @post.jam_command, @post], data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %></div>
     <% end %>

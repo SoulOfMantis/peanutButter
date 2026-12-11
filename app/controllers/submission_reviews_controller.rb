@@ -6,7 +6,7 @@ class SubmissionReviewsController < ApplicationController
   end
 
  def create
-    unless @submission.accessible? and !@submission.authored_by_current_user? and !@submission.reviewed_by_current_user?
+    unless Current.user.is_admin? or @submission.accessible? and !@submission.authored_by_current_user? and !@submission.reviewed_by_current_user?
       redirect_to [@submission.joined_jam, @submission], status: :forbidden and return
     end
 
@@ -20,7 +20,7 @@ class SubmissionReviewsController < ApplicationController
 
   private
     def set_submission
-      @submission = JamSubmission.find params[:submission_id]
+      @submission = JamSubmission.find params[:jam_submission_id]
     end
 
     def review_params

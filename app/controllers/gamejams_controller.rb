@@ -35,13 +35,13 @@ class GamejamsController < ApplicationController
   end
 
   def edit
-    if !@gamejam.authored_by_current_user? or @gamejam.was_started?
+    if !Current.user.is_admin? and (!@gamejam.authored_by_current_user? or @gamejam.was_started?)
       redirect_to @gamejam, status: :forbidden
     end
   end
 
   def update
-    if !@gamejam.authored_by_current_user? or @gamejam.was_started?
+    if !Current.user.is_admin? and (!@gamejam.authored_by_current_user? or @gamejam.was_started?)
       redirect_to @gamejam, status: :forbidden
     end
 
@@ -53,7 +53,7 @@ class GamejamsController < ApplicationController
   end
 
   def destroy
-    redirect_to @gamejam, status: :forbidden and return if !@gamejam.authored_by_current_user?
+    redirect_to @gamejam, status: :forbidden and return if !@gamejam.authored_by_current_user? and !Current.user.is_admin?
     
     @gamejam.destroy 
     redirect_to gamejams_path

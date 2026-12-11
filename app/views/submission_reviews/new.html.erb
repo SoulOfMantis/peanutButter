@@ -2,4 +2,4 @@
 
 <%= render "form", review: @review %>
 
-<%= button_to "Cancel", gamejam_submission_path(params[:gamejam_id], params[:submission_id]), method: :get, class: "button" %>
+<%= button_to "Cancel", gamejam_jam_submission_path(params[:gamejam_id], params[:jam_submission_id]), method: :get, class: "button" %>

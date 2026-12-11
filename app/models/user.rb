@@ -61,6 +61,10 @@ class User < ApplicationRecord
     !Current.nil? and !Current.session.nil? and Current.user == self
   end
 
+  def is_admin?
+    is_admin
+  end
+
   def jam_command_of_gamejam (gamejam_id)
     jam_commands.where gamejam_id: gamejam_id
   end

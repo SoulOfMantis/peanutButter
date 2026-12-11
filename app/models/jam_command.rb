@@ -9,7 +9,7 @@ class JamCommand < ApplicationRecord
   validates :status, presence: true, inclusion: { in: %w(Private Solo Public), message: "%{value} is not a valid status"}
   
   def accessible?
-    joined_jam.accessible? and (authored_by_current_user? or status != "Private")
+    joined_jam.accessible? and (authored_by_current_user? or status != "Private" or Current.user.is_admin?)
   end
 
   def authored_by? (user_id)

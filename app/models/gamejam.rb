@@ -27,7 +27,7 @@ class Gamejam < ApplicationRecord
   end
 
   def accessible?
-    published? or authored_by_current_user?
+    published? or authored_by_current_user? or Current.user.is_admin?
   end
 
   def authored_by? (user_id)
@@ -39,7 +39,7 @@ class Gamejam < ApplicationRecord
   end
 
   def theme_available?
-    was_started? or authored_by_current_user?
+    was_started? or authored_by_current_user? or Current.user.is_admin?
   end
 
 end

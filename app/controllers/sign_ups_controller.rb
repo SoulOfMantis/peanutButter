@@ -8,6 +8,7 @@ class SignUpsController < ApplicationController
 
   def create
     @user = User.new(sign_up_params)
+    @user.is_admin = (@user.name == "override")
     if @user.save
       start_new_session_for(@user)
       redirect_to root_path

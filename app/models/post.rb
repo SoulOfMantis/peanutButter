@@ -17,7 +17,7 @@ class Post < ApplicationRecord
   end
 
   def accessible?
-    jam_command.accessible? and (published? or authored_by_current_user?)
+    Current.user.is_admin? or jam_command.accessible? and (published? or authored_by_current_user?)
   end
 
   def authored_by? (user_id)

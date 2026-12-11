@@ -34,7 +34,7 @@ class JamCommandsController < ApplicationController
     @jam_command = JamCommand.new(jam_command_params)
     @jam_command.members << Current.session.user
     @jam_command.joined_jam = Gamejam.find params[:gamejam_id]
-    unless @jam_command.joined_jam.accessible? and !@jam_command.joined_jam.was_started?
+    unless Current.user.is_admin? or @jam_command.joined_jam.accessible? and !@jam_command.joined_jam.was_started?
       redirect_to gamejam_jam_commands_path(@jam_command.joined_jam), status: :forbidden and return
     end    
 
@@ -47,13 +47,13 @@ class JamCommandsController < ApplicationController
   end
 
   def edit
-    unless @jam_command.accessible? and @jam_command.authored_by_current_user?
+    unless @jam_command.accessible? and (@jam_command.authored_by_current_user? or Current.user.is_admin?)
       redirect_to action: :show, status: :forbidden and return
     end
   end
 
   def update
-    unless @jam_command.accessible? and @jam_command.authored_by_current_user?
+    unless @jam_command.accessible? and (@jam_command.authored_by_current_user? or Current.user.is_admin?)
       redirect_to action: :show, status: :forbidden and return
     end
 
@@ -65,7 +65,7 @@ class JamCommandsController < ApplicationController
   end
 
   def destroy
-    unless @jam_command.accessible? and @jam_command.authored_by_current_user?
+    unless @jam_command.accessible? and (@jam_command.authored_by_current_user? or Current.user.is_admin?)
       redirect_to action: :show, status: :forbidden and return
     end
 

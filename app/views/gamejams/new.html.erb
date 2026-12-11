@@ -1,6 +1,6 @@
 <h1 class="yellow_headline">New gamejam</h1>
 <br>
-<%= render "form", gamejam: @gamejam, can_be_published: false%>
+<%= render "form", gamejam: @gamejam, can_be_published: Current.user.is_admin? %>
 
 <%= button_to "Cancel", gamejams_path, method: :get, class: "button" %>
 

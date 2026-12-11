@@ -7,10 +7,10 @@ class PostsController < ApplicationController
     @author = JamCommand.find_by id: params[:jam_command_id]
     @gamejam = Gamejam.find_by id: params[:gamejam_id]
     if !@author.nil?
-      @posts = @author.posts
+      @posts = @author.posts.order created_at: :desc
     elsif !@gamejam.nil?
       redirect_to gamejam_path(@gamejam), status: :forbidden and return unless (@gamejam.accessible?)     
-      @posts = @gamejam.posts
+      @posts = @gamejam.posts.order created_at: :desc
     else
       render_404
     end    
@@ -18,13 +18,13 @@ class PostsController < ApplicationController
 
   def show
     unless @post.accessible?
-      redirect_to action: :index, status: :forbidden and return
+      redirect_to gamejam_jam_command_posts_path(@post.joined_jam, @post.jam_command, @post), status: :forbidden and return
     end
   end
 
   def new
     unless (JamCommand.find params[:jam_command_id]).accessible?
-      redirect_to action: :index, status: :forbidden and return
+      redirect_to gamejam_jam_command_posts_path(@post.joined_jam, @post.jam_command, @post), status: :forbidden and return
     end   
  
     @post = Post.new
@@ -34,37 +34,37 @@ class PostsController < ApplicationController
     @post = Post.new(post_params)
     @post.jam_command = JamCommand.find params[:jam_command_id]
     unless @post.jam_command.accessible?
-      redirect_to action: :index, status: :forbidden and return
+      redirect_to gamejam_jam_command_posts_path(@post.joined_jam, @post.jam_command, @post), status: :forbidden and return
     end    
 
     if @post.save
-      redirect_to action: :show
+      redirect_to [@post.joined_jam, @post.jam_command, @post]
     else
       render :new, status: :unprocessable_entity
     end
   end
 
   def edit
-    unless @post.accessible? and @post.authored_by_current_user?
-      redirect_to action: :show, status: :forbidden and return
+    unless Current.user.is_admin? or @post.accessible? and @post.authored_by_current_user?
+      redirect_to [@post.joined_jam, @post.jam_command, @post], status: :forbidden and return
     end
   end
 
   def update
-    unless @post.accessible? and @post.authored_by_current_user?
-      redirect_to action: :show, status: :forbidden and return
+    unless Current.user.is_admin? or @post.accessible? and @post.authored_by_current_user?
+      redirect_to [@post.joined_jam, @post.jam_command, @post], status: :forbidden and return
     end
 
     if @post.update(post_params)
-      redirect_to action: :show
+      redirect_to [@post.joined_jam, @post.jam_command, @post]
     else
       render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
-    unless @post.accessible? and @post.authored_by_current_user?
-      redirect_to action: :show, status: :forbidden and return
+    unless Current.user.is_admin? or @post.accessible? and @post.authored_by_current_user?
+      redirect_to [@post.joined_jam, @post.jam_command, @post], status: :forbidden and return
     end
 
     @post.destroy
@@ -77,6 +77,6 @@ class PostsController < ApplicationController
     end
 
     def post_params
-      params.expect(post: [ :title, :summary, :body])
+      params.expect(post: [ :title, :summary, :body, :status])
     end
 end

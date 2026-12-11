@@ -3,6 +3,7 @@
   <h1 class="yellow_headline"><%= link_to @jam_submission.name, [@jam_submission.joined_jam, @jam_submission] %></h1></li> 
   <h1 class="yellow_headline"><%= link_to "To other submissions", gamejam_jam_submissions_path(@jam_submission.joined_jam) %></h1>
 <br>
+<ul type=none style="margin: 0; padding: 0; display: flex">
 <div class="info_block"> 
     <div>Author: <%= link_to @jam_submission.jam_command.name, [@jam_submission.joined_jam, @jam_submission.jam_command] %></div>
     <div><%=@jam_submission.description.nil? ? "---" : @jam_submission.description %></div>
@@ -11,12 +12,37 @@
       <div class="yellow_headline"><%= link_to "Download latest build", rails_blob_path(@jam_submission.game_build, disposition: "attachment", method: :get) %></div>      
       <br>
     <% end %>
-    <% if @jam_submission.authored_by_current_user? %>  
+    <% if Current.user.is_admin? or @jam_submission.authored_by_current_user? %>  
       <div class="yellow_headline"><%= link_to "Edit", edit_gamejam_jam_submission_path(@jam_submission.joined_jam, @jam_submission), method: :patch %></div>
       <div class="yellow_headline"><%= link_to "Delete", [@jam_submission.joined_jam, @jam_submission], data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %></div>
     <% end %>    
   </div>
-    <%= render "reviews", submission: @jam_submission, reviews: @reviews %>
+  
+  <div class="info_block">
+    <h3 class="yellow_headline"> Rating </h3>
+    <% if @jam_submission.rating != -1 %>
+      <div role="img" aria-label="<%= @jam_submission.rating.round(2) %> out of 10 stars">
+        <% 10.times do |i| %>
+          <%= tag.span "★", style: "color:#{i < @jam_submission.rating.round ? "tomato" : "black"}", aria: { hidden: true } %>
+        <% end %>
+        <div><%= @jam_submission.rating.round(2) %> out of 10</div>
+    <% else %> 
+        <div> No reviews yet! </div>
+    <% end %> 
+      </div>
+  <% if authenticated? and !@jam_submission.authored_by_current_user? and !@jam_submission.reviewed_by_current_user? or Current.user.is_admin? %>
+      <div class="yellow_headline"><%= link_to "Leave a review", new_gamejam_jam_submission_submission_review_path(@jam_submission.joined_jam, @jam_submission) %></div>
+  <% end %>
+  </div>
 
+</ul>
 
+<aside>
+<div class="info_block" style="width: 600px">
+  <h3><%= pluralize @jam_submission.submission_reviews.size, "review" %></h3> 
+  <ul style="list-style-type:none; display:flex; flex-flow: row wrap; margin: 0; padding: 0; align-items: flex-start">
+    <%= render @jam_submission.submission_reviews %>
+  </ul>
+</div>
+</aside>
 

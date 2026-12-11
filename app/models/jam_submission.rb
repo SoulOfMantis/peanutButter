@@ -18,7 +18,7 @@ class JamSubmission < ApplicationRecord
   end
 
   def accessible?
-    joined_jam.theme_available? and (published? or authored_by_current_user?)
+    joined_jam.theme_available? and (published? or authored_by_current_user? or Current.user.is_admin?)
   end
 
   def authored_by? (user_id)
@@ -38,7 +38,7 @@ class JamSubmission < ApplicationRecord
   end
 
   def editable?
-    accessible? and authored_by_current_user? and !joined_jam.finished?  
+    accessible? and (authored_by_current_user? or Current.user.is_admin?) and !joined_jam.finished?  
   end
 
   def rating

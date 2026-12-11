@@ -1,7 +1,9 @@
 <% authenticated? %>
 <% if !@author.nil? %>
-  <h1 class="yellow_headline"><%= link_to "Posts", gamejam_jam_command_posts_path(@author) %></h1>
+  <h1 class="yellow_headline"><%= link_to "Posts by #{@author.name}", gamejam_jam_command_posts_path(@author.joined_jam, @author) %></h1>
+  <h1 class="yellow_headline"><%= link_to "All posts from #{@author.joined_jam.name}", gamejam_posts_path(@author.joined_jam) %></h1>
   <h1 class="yellow_headline"><%= link_to "To #{@author.name}", [@author.joined_jam, @author] %></h1>
+  <h1 class="yellow_headline"><%= link_to "To #{@author.joined_jam.name}", [@author.joined_jam] %></h1>  
 <% elsif !@gamejam.nil? %>
   <h1 class="yellow_headline"><%= link_to "Posts", gamejam_posts_path(@gamejam) %></h1>
   <h1 class="yellow_headline"><%= link_to "To #{@gamejam.name}", [@gamejam] %></h1>  

@@ -22,7 +22,7 @@
     <div>Starts: <%= @gamejam.start_date.to_fs(:long_ordinal) %></div>
     <div>Ends: <%= @gamejam.end_date.to_fs(:long_ordinal) %></div>        
     <div class="status">Status: <%= @gamejam.status %></div>
-    <% if @gamejam.authored_by_current_user? and !@gamejam.was_started? %>  
+    <% if Current.user.is_admin? or @gamejam.authored_by_current_user? and !@gamejam.was_started? %>  
       <div class="yellow_headline"><%= link_to "Edit", edit_gamejam_path(@gamejam), method: :get%></div>
       <div class="yellow_headline"><%= link_to "Delete", @gamejam, data: { turbo_confirm: "Are you sure?", turbo_method: :delete } %></div>
     <% end %>

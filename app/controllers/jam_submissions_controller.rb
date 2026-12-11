@@ -44,7 +44,7 @@ class JamSubmissionsController < ApplicationController
   end
 
   def destroy
-    unless @jam_submission.accessible? and @jam_submission.authored_by_current_user?
+    unless @jam_submission.accessible? and (@jam_submission.authored_by_current_user? or Current.user.is_admin?)
       redirect_to action: :show, status: :forbidden and return
     end
 
