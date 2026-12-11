@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   root "gamejams#index"
 
+  mount ActionCable.server => '/cable'
   resource :user, path: "/profile/:nickname", param: :nickname, only: [:show, :edit, :update, :destroy] do
     get "authored_gamejams", to: redirect(path: "?author=%{nickname}")
     get "/jam_commands", to: "jam_commands#index"

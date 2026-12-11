@@ -38,6 +38,7 @@ class PostsController < ApplicationController
     end    
 
     if @post.save
+      broadcast_post @post
       redirect_to [@post.joined_jam, @post.jam_command, @post]
     else
       render :new, status: :unprocessable_entity
@@ -78,5 +79,12 @@ class PostsController < ApplicationController
 
     def post_params
       params.expect(post: [ :title, :summary, :body, :status])
+    end
+
+    def broadcast_post(post)
+      data = {created_at: post.created_at.to_fs(:long_ordinal), title: post.title, gamejam_id: post.joined_jam.id, jam_command_id: post.jam_command.id, post_id: post.id, jam_command_name: post.jam_command.name, summary: post.summary}
+      ActionCable.server.broadcast "posts_gamejam#{post.joined_jam.id}_jam_command#{post.jam_command.id}", data
+      ActionCable.server.broadcast "posts_gamejam#{post.joined_jam.id}", data
+
     end
 end

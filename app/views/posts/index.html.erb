@@ -13,6 +13,7 @@
   <% if authenticated? and !@author.nil? and (Current.user.member_of_jam_command? @author.id) %>
     <div><%= button_to "Create new post", new_gamejam_jam_command_post_path(params[:gamejam_id], @author), class: "button", method: :get  %></div>
   <% end %>
+  <div class="Posts" data-gamejam-id="<%= params[:gamejam_id] %>" data-jam-command-id="<%= params[:jam_command_id] %>">
   <% @posts.select{|p| p.accessible?}.each do |post| %>
     <div class="info_block" style="break-inside: avoid"> 
       <small>Written <%= post.created_at.to_fs(:long_ordinal) %></small>
@@ -21,4 +22,4 @@
       <div><%= post.summary %></div>
     </div>
   <% end %>
-
+  </div>
