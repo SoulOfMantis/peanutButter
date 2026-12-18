@@ -1,0 +1,7 @@
+<div class="info_block" style="break-inside: avoid" id=<%="post_#{post.id}"%>> 
+  <small>Written <%= post.created_at.to_fs(:long_ordinal) %></small>
+  <h3 class="yellow_headline"><%= link_to post.title, [post.joined_jam, post.jam_command, post] %></h3> 
+  <div> by <%= link_to post.jam_command.name, [post.joined_jam, post.jam_command] %> </div>
+  <div><%= post.summary %></div>
+</div>
+
